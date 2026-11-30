@@ -8,5 +8,12 @@ jupyterlab>=4.0
 nbformat>=5.9
 ipykernel>=6.25
 
+# Lower bounds rather than exact pins: the analysis uses nothing exotic and
+# runs on any recent stack. The combination this notebook was actually executed
+# on is recorded below and in section 7 of the README, so a reader who needs
+# byte-identical output can install those versions instead.
+#
 # Verified with:
-#   Python 3.14.6, pandas 3.0.3, numpy, matplotlib 3.11.0
+#   Python 3.14.6
+#   pandas 3.0.3
+#   matplotlib 3.11.0
