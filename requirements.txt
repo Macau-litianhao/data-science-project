@@ -7,6 +7,7 @@ matplotlib>=3.7
 jupyterlab>=4.0
 nbformat>=5.9
 ipykernel>=6.25
+nbclient>=0.9
 
 # Lower bounds rather than exact pins: the analysis uses nothing exotic and
 # runs on any recent stack. The combination this notebook was actually executed

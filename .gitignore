@@ -3,6 +3,9 @@
 */.ipynb_checkpoints/*
 .jupyter/
 
+# Scratch output from run_all.py
+_build/
+
 # Python
 __pycache__/
 *.py[cod]
