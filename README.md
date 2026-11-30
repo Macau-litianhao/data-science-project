@@ -131,6 +131,38 @@ A second, related caveat: the WHO estimates are modelled, and any revision to ca
 
 ## 7. Reproducing the analysis
 
+### One command
+
+```bash
+git clone https://github.com/Macau-litianhao/data-science-project.git
+cd data-science-project
+pip install -r requirements.txt
+python run_all.py
+```
+
+`run_all.py` executes the notebook against a fresh kernel, writes the result to `_build/`, then
+checks that both figures were regenerated and that every number quoted in this README appears in
+the output. It ends with a pass/fail table and exits non-zero on failure:
+
+```text
+numbers quoted in the README
+  PASS  4,268     merged country-year rows survive the join
+  PASS  -37.2%    fall in the age-standardised rate, 2000-2021
+  PASS  +33.6%    rise in total stroke deaths
+  ...
+PASS  19.2s, 0 problem(s)
+```
+
+Two extra flags: `--check` verifies the committed outputs without executing anything (useful when
+you only want to confirm the numbers), and `--in-place` overwrites the committed notebook instead
+of writing to `_build/`.
+
+On the reference environment the regenerated PNGs come out byte-identical to the committed ones.
+A different `matplotlib` version may redraw them slightly; the numbers are what matter and they
+are checked independently.
+
+### By hand
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Macau-litianhao/data-science-project.git
@@ -150,7 +182,10 @@ pip install -r requirements.txt
 jupyter lab stroke_paradox_analysis.ipynb
 ```
 
-Run all cells in order (Kernel → Restart & Run All). The notebook reads the CSVs from `data/` using paths relative to its own location, and writes the two charts into `figures/`. No absolute paths, no downloads, and no network access are required after cloning. A clean run takes about 15 seconds.
+Run all cells in order (Kernel → Restart & Run All). The notebook reads `data/` relative to its
+own directory, so launch it from the repository root, and it writes the two charts into
+`figures/`. No absolute paths, no downloads, and no network access are required after cloning. A
+clean run takes about 15 seconds.
 
 ### Reproducibility check
 
@@ -180,10 +215,14 @@ data-science-project/
 │   ├── 01_stroke_paradox.png              # chart 1, written by the notebook
 │   └── 02_ageing_mechanism.png            # chart 2, written by the notebook
 ├── stroke_paradox_analysis.ipynb          # the complete analysis, documented inline
+├── run_all.py                             # one-command reproduction + number checks
 ├── requirements.txt
 ├── LICENSE
 └── README.md
 ```
+
+`_build/` appears after a run of `run_all.py` and is git-ignored: it holds the executed scratch
+copy of the notebook so a failed experiment cannot overwrite the committed outputs.
 
 ---
 
