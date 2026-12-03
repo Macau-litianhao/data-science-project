@@ -32,8 +32,9 @@ A small, fully reproducible analysis of stroke mortality in China between 2000 a
 | Total population | - | - | +12.4% |
 | Population aged 65+ | - | - | +111.4% |
 | Crude death rate (deaths / actual population) | - | - | +18.9% |
+| Ageing multiplier (crude rate / standardised rate) | 0.80 | 1.51 | **+89.4%** |
 
-The first two rows move in opposite directions. Both are correct. Resolving the contradiction is the whole point of the project.
+The first two rows move in opposite directions. Both are correct. Resolving the contradiction is the whole point of the project, and the last row is the resolution: population growth (×1.124) and a heavier age structure (×1.894) multiply out to more deaths, while falling risk per person (×0.628) pulls them back. The three multipliers compose exactly to the observed +33.6%.
 
 ---
 
@@ -111,20 +112,50 @@ The three growth rates bracket the answer:
 | **Stroke deaths** | **+33.6%** | sits between the two extremes |
 | Population aged 65+ | +111.4% | one-for-one growth with the elderly **over-predicts** it |
 
-Deaths grew faster than the population but far more slowly than the 65+ group. The evidence is therefore consistent with two things happening at once: population ageing pushing deaths up, and genuine age-specific risk pushing them down. The crude rate (+18.9%) is the compromise between the two.
+Deaths grew faster than the population but far more slowly than the 65+ group. That bracket is enough to rule out any single-cause story: population growth alone under-predicts the rise, and one-for-one growth with the elderly over-predicts it.
+
+### From a bracket to an exact split
+
+A bracket says "somewhere between +12.4% and +111.4%". An identity pins it down, because deaths can be written as a product of three known quantities:
+
+```text
+deaths                  = population x crude rate
+                        = population x age-standardised rate x ageing multiplier
+
+where  ageing multiplier = crude rate / age-standardised rate
+```
+
+The multiplier compares the crude rate, which uses the population that actually exists, with the age-standardised rate, which uses one fixed reference age structure. Below 1 the population is younger than the reference; above 1 it is older, and each death weighs more heavily in the crude rate.
+
+| Factor | 2000 | 2021 | Multiplier | Change |
+|:--|--:|--:|--:|--:|
+| Population | 1.27 billion | 1.43 billion | ×1.124 | +12.4% |
+| Age-standardised rate (per 100,000) | 187.1 | 117.5 | ×0.628 | -37.2% |
+| Ageing multiplier | 0.797 | 1.510 | ×1.894 | +89.4% |
+| **Total deaths** | **1.89 million** | **2.53 million** | **×1.336** | **+33.6%** |
+
+1.1235 × 0.6277 × 1.8944 = 1.3360, which is the observed change in deaths to four decimal places. The notebook asserts this rather than eyeballing it.
+
+![Where the 33.6% rise comes from: population, ageing, and risk](figures/03_decomposition.png)
+
+**Chart 3 — the decomposition.** Read left to right: population growth adds 0.23 million deaths, ageing adds 1.90 million, falling age-specific risk removes 1.50 million, and the run ends at the observed 2.53 million. The two large effects are opposite in sign and almost cancel — without the risk decline, deaths would have reached roughly 4.0 million.
+
+> **What the split is, and is not.** It is arithmetic, not causal. The ageing multiplier is a residual, so it absorbs the age structure *and* anything else that separates the crude from the standardised rate. It answers "how much of the rise tracks the population being older", not "how many deaths did ageing cause" — that needs stroke deaths by age band, which these files do not contain.
 
 ---
 
 ## 6. Limitation
 
-The ageing explanation is an **indirect comparison, not a formal demographic decomposition**. Separating "how much of the rise is ageing" from "how much is age-specific risk" would require age-specific stroke death *counts*, which are not present in these four files — the available age breakdown covers population only. The notebook therefore establishes the direction and the mechanism, but should not be read as claiming a precise percentage attributable to ageing.
+Section 5 splits the rise exactly — ×1.124 population, ×1.894 ageing, ×0.628 risk — but an exact split is still **arithmetic, not attribution**. The ageing multiplier is a residual (crude rate over standardised rate), so it absorbs the age structure together with anything else that separates those two measures. The notebook therefore shows how much of the rise tracks the population being older; it does not show how many deaths ageing caused.
+
+Closing that gap needs a formal demographic decomposition (Kitagawa or Arriaga), which requires stroke death **counts by age band**. The four files here contain age-specific population only, so the split cannot be pushed further without additional data. In the same direction, the ageing multiplier is computed against one reference standard; a different standard population would shift its level, though not the direction of the finding.
 
 A second, related caveat: the WHO estimates are modelled, and any revision to cause-of-death coding over a 21-year window propagates into these series.
 
 ### What I would do next
 
-1. **Fetch age-specific stroke deaths** (WHO GHE disaggregated by age band, or the Global Burden of Disease study) and run a proper decomposition — Kitagawa or Arriaga — to split the 33.6% rise into ageing and risk components.
-2. **Add a comparison country** with a different ageing trajectory, such as Japan or Brazil, to test whether the same bracket appears.
+1. **Fetch age-specific stroke deaths** (WHO GHE disaggregated by age band, or the Global Burden of Disease study) and convert the arithmetic split into a Kitagawa or Arriaga decomposition, which would attribute the ×1.894 multiplier to specific age bands.
+2. **Add a comparison country** with a different ageing trajectory, such as Japan or Brazil, to test whether the same three multipliers appear.
 3. **Replace the dual-axis chart** with a two-panel figure sharing one x-axis, which removes the visual implication that the two series cross.
 
 ---
@@ -149,8 +180,12 @@ numbers quoted in the README
   PASS  4,268     merged country-year rows survive the join
   PASS  -37.2%    fall in the age-standardised rate, 2000-2021
   PASS  +33.6%    rise in total stroke deaths
+  PASS  +12.4%    growth in total population
+  PASS  +18.9%    rise in the crude rate
+  PASS  +111.4%   growth in the population aged 65+
+  PASS  +89.4%    growth in the ageing multiplier, crude / standardised rate
   ...
-PASS  19.2s, 0 problem(s)
+PASS  16.9s, 0 problem(s)
 ```
 
 Two extra flags: `--check` verifies the committed outputs without executing anything (useful when
@@ -195,7 +230,8 @@ clean run takes about 15 seconds.
 | Reconstructed deaths match reported counts | notebook §2.6 |
 | 37.2% (rate), 33.6% (deaths), 12.4% (population), 18.9% (crude rate) | notebook §2.5 |
 | 111.4% growth in the 65+ group | notebook §3.3 |
-| `figures/01_stroke_paradox.png` and `figures/02_ageing_mechanism.png` regenerated | notebook §3.1, §3.2 |
+| The three multipliers compose to the observed change (asserted, not eyeballed) | notebook §3.4 |
+| `figures/01_stroke_paradox.png`, `02_ageing_mechanism.png`, `03_decomposition.png` regenerated | notebook §3.1, §3.2, §3.4 |
 
 If any of these numbers differ, the data files have changed and the findings in section 5 should not be trusted.
 
@@ -213,10 +249,12 @@ data-science-project/
 │   └── 04_population_by_age_group.csv
 ├── figures/
 │   ├── 01_stroke_paradox.png              # chart 1, written by the notebook
-│   └── 02_ageing_mechanism.png            # chart 2, written by the notebook
+│   ├── 02_ageing_mechanism.png            # chart 2, written by the notebook
+│   └── 03_decomposition.png               # chart 3, written by the notebook
 ├── stroke_paradox_analysis.ipynb          # the complete analysis, documented inline
 ├── run_all.py                             # one-command reproduction + number checks
 ├── requirements.txt
+├── CITATION.cff                           # how to cite this repository
 ├── LICENSE
 └── README.md
 ```
