@@ -31,6 +31,7 @@ SCRATCH = ROOT / "_build" / "stroke_paradox_analysis.executed.ipynb"
 FIGURES = [
     ROOT / "figures" / "01_stroke_paradox.png",
     ROOT / "figures" / "02_ageing_mechanism.png",
+    ROOT / "figures" / "03_decomposition.png",
 ]
 
 # Numbers the README quotes. If the data files change, these break first, which
@@ -42,9 +43,10 @@ EXPECTED = [
     ("+12.4%", "growth in total population"),
     ("+18.9%", "rise in the crude rate"),
     ("+111.4%", "growth in the population aged 65+"),
+    ("+89.4%", "growth in the ageing multiplier, crude / standardised rate"),
 ]
 
-IMAGE_OUTPUTS = 2  # one matplotlib figure embedded per chart cell
+IMAGE_OUTPUTS = 3  # one matplotlib figure embedded per chart cell
 
 
 def fail(msg: str) -> int:
