@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use or reference this analysis, cite it as below."
+title: "The Chinese Stroke Paradox: More Deaths Despite Lower Risk"
+abstract: >-
+  A reproducible analysis of stroke mortality in China, 2000-2021. The
+  age-standardised death rate fell 37.2% while total deaths rose 33.6%; the
+  notebook shows that the rise decomposes exactly into population growth
+  (x1.124), an older age structure (x1.894) and falling age-specific risk
+  (x0.628).
+authors:
+  - family-names: "Li"
+    given-names: "Tianhao"
+    affiliation: "University of Macau"
+    orcid: ""
+date-released: "2026-12-03"
+version: "1.1.0"
+license: MIT
+repository-code: "https://github.com/Macau-litianhao/data-science-project"
+url: "https://macau-litianhao.github.io/data-science-portfolio/"
+keywords:
+  - stroke
+  - China
+  - public health
+  - demographic decomposition
+  - reproducibility
+references:
+  - type: dataset
+    title: "Global Health Estimates 2021: Deaths by cause, age, sex, by country and by region, 2000-2021"
+    authors:
+      - name: "World Health Organization"
+    year: 2024
+    url: "https://ourworldindata.org/grapher/deaths-from-strokes-ghe"
+  - type: dataset
+    title: "World Population Prospects 2024"
+    authors:
+      - name: "United Nations, Department of Economic and Social Affairs, Population Division"
+    year: 2024
+    url: "https://ourworldindata.org/grapher/population"

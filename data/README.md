@@ -36,6 +36,23 @@ of the project — see section 6 of the main README.
 - Total population: https://ourworldindata.org/grapher/population
 - Population by age group: https://ourworldindata.org/grapher/population-by-age-group
 
+## Checksums
+
+The four files are byte-for-byte what OWID served at the time of download. OWID revises
+its series when WHO or the UN publish new estimates, so if a rerun disagrees with the
+numbers in the main README, verify these sums first — a mismatch means the inputs changed,
+not that the analysis broke.
+
+```text
+6f9c8a8812b74ed21597fab3336f130aef516d03cdac66fe3635cbee9bbef40c  01_stroke_age_standardized_death_rate.csv
+8f92610a3ce9a98042fd25e6ebc148f2cd92a5e2317b9d4a1c467708daa8a7ca  02_stroke_total_deaths.csv
+6e72d4ffe8f0e940df60c90b13c8ad6eda85043b995b244e8b3e20b1e833b541  03_population_total.csv
+602e74d0b95aa509a664dbb5b19c4ac8d280a48ec1e572a4cee044e1a458ade5  04_population_by_age_group.csv
+```
+
+Check on Linux or macOS with `sha256sum data/*.csv`, on Windows with
+`Get-FileHash data\*.csv -Algorithm SHA256`.
+
 ## Licence
 
 CC BY 4.0. Attribution: Our World in Data, built on WHO Global Health Estimates 2021 and
