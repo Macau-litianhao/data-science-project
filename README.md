@@ -86,7 +86,7 @@ Three properties of this data drive the rest of the analysis. The stroke columns
 | Join | Inner-join the two stroke tables on `Entity` + `Year`, then attach population | `pandas` |
 | Derive | Compute the crude rate as deaths ÷ population × 100,000; build a 2000-vs-2021 comparison table | `pandas` |
 | Validate | Reconstruct the reported death count from the crude rate to confirm the arithmetic | `pandas` |
-| Visualise | Chart 1: deaths as bars against the age-standardised rate as a line (dual axis). Chart 2: change in the five age bands | `matplotlib` |
+| Visualise | Chart 1: two stacked panels sharing one year axis, deaths above and the rate below. Chart 2: change in the five age bands. Chart 3: waterfall of the decomposition | `matplotlib` |
 
 Two deliberate choices keep the analysis honest. The join is an inner join, so every retained country-year is supported by both the rate and the count table. And the crude rate is computed from China's *actual* population in each year rather than from a fixed denominator.
 
@@ -94,9 +94,9 @@ Two deliberate choices keep the analysis honest. The join is an inner join, so e
 
 ## 5. Key findings
 
-![The paradox in one picture: deaths rising while the age-standardised rate falls](figures/01_stroke_paradox.png)
+![The paradox in two panels: total deaths rising above, the age-standardised rate falling below](figures/01_stroke_paradox.png)
 
-**Chart 1 — the paradox.** Total deaths climb from 1.89 to 2.53 million while the age-standardised rate declines from 187.1 to 117.5 per 100,000. The decline is not monotonic: the rate peaks in 2004 before turning down, so "stroke risk has been falling since 2000" is a slight overstatement.
+**Chart 1 — the paradox.** The upper panel counts total deaths, which climb from 1.89 to 2.53 million; the lower panel plots the age-standardised rate, which declines from 187.1 to 117.5 per 100,000. The decline is not monotonic: the rate peaks in 2004 before turning down, so "stroke risk has been falling since 2000" is a slight overstatement. The two panels are stacked rather than overlaid on two y-axes, because a twin axis lets the series appear to cross wherever the two arbitrary limits meet, and that crossing reads as a finding when it is an artefact of the scales.
 
 ![The ageing mechanism: growth in China's 65+ population versus every younger band](figures/02_ageing_mechanism.png)
 
@@ -156,7 +156,7 @@ A second, related caveat: the WHO estimates are modelled, and any revision to ca
 
 1. **Fetch age-specific stroke deaths** (WHO GHE disaggregated by age band, or the Global Burden of Disease study) and convert the arithmetic split into a Kitagawa or Arriaga decomposition, which would attribute the ×1.894 multiplier to specific age bands.
 2. **Add a comparison country** with a different ageing trajectory, such as Japan or Brazil, to test whether the same three multipliers appear.
-3. **Replace the dual-axis chart** with a two-panel figure sharing one x-axis, which removes the visual implication that the two series cross.
+3. **Put a range on the split.** All three multipliers are point estimates built from modelled WHO series; recomputing them against an earlier release of the same four files would show how much of the ×1.894 survives revision, which is the honest complement to an exact arithmetic split.
 
 ---
 
@@ -172,7 +172,7 @@ python run_all.py
 ```
 
 `run_all.py` executes the notebook against a fresh kernel, writes the result to `_build/`, then
-checks that both figures were regenerated and that every number quoted in this README appears in
+checks that all three figures were regenerated and that every number quoted in this README appears in
 the output. It ends with a pass/fail table and exits non-zero on failure:
 
 ```text
@@ -218,7 +218,7 @@ jupyter lab stroke_paradox_analysis.ipynb
 ```
 
 Run all cells in order (Kernel → Restart & Run All). The notebook reads `data/` relative to its
-own directory, so launch it from the repository root, and it writes the two charts into
+own directory, so launch it from the repository root, and it writes the three charts into
 `figures/`. No absolute paths, no downloads, and no network access are required after cloning. A
 clean run takes about 15 seconds.
 
